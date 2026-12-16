@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a1f44;
+  --color-navy-deep: #071631;
+  --color-navy-elevated: #0e2856;
+  --color-navy-card: #0d2550;
+  --color-graphite: #343a40;
+  --color-light-gray: #f2f4f7;
+  --color-silver: #d9e0e9;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #d9e0e9;
+    outline-offset: 3px;
+  }
+
+  .on-light :focus-visible {
+    outline-color: #0a1f44;
+  }
+}
+
+/* Grade arquitetônica sutil para as seções azul-marinho */
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(217, 224, 233, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 224, 233, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.bg-navy-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(217, 224, 233, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 224, 233, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Matriz de pontos discreta */
+.bg-silver-dots {
+  background-image: radial-gradient(rgba(217, 224, 233, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.bg-navy-dots {
+  background-image: radial-gradient(rgba(10, 31, 68, 0.14) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Grade arquitetônica sutil para as seções brancas */
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 31, 68, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 31, 68, 0.035) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Textura sutil de profundidade para os fundos azul-marinho */
+.navy-texture {
+  background-image: radial-gradient(
+      ellipse 80% 60% at 75% 20%,
+      rgba(22, 58, 120, 0.38) 0%,
+      rgba(10, 31, 68, 0) 65%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 10% 90%,
+      rgba(6, 18, 42, 0.6) 0%,
+      rgba(10, 31, 68, 0) 65%
+    );
+}
+
+/* Revelação suave durante a rolagem */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Revelação sutil de linha horizontal */
+.rule-reveal {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rule-reveal.is-visible {
+  transform: scaleX(1);
+}
+
+/* Movimento flutuante delicado para os dispositivos da abertura */
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+.animate-float-slower {
+  animation: float-slow 10.5s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rule-reveal {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .animate-float-slow,
+  .animate-float-slower {
+    animation: none;
+  }
+}
