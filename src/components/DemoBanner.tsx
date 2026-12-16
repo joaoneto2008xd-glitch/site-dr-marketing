@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { PORTFOLIO_PROJECTS, type DemoSlug } from "@/data/agencyData";
-import { BrandLogo, BrandMark } from "@/components/BrandLogo";
+import { BrandLogo } from "@/components/BrandLogo";
 import { cn } from "@/utils/cn";
 
 interface DemoBannerProps {
@@ -32,8 +32,8 @@ export function DemoBanner({
 
           <span aria-hidden="true" className="hidden h-4 w-px shrink-0 bg-[#D9E0E9]/25 sm:block" />
 
-          {/* Símbolo compacto em telas médias */}
-          <BrandMark className="h-6 shrink-0 text-white md:block lg:hidden" />
+          {/* Logotipo compacto em telas pequenas e médias */}
+          <BrandLogo size="sm" className="w-14 lg:hidden" />
 
           {/* Lockup completo apenas em telas grandes */}
           <div className="hidden items-center gap-2.5 lg:flex">
